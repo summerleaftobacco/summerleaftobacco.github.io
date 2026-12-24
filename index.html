@@ -905,68 +905,34 @@ nav .logo img {
     }
 }
     ```css
+
 /* SUMMER LEAF TOBACCO — GALLERY */
 
 .gallery-section {
-    padding: 90px 8%;
+    padding: 85px 8%;
     background: #f7f3e9;
-}
-
-.gallery-heading {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 48px;
-}
-
-.gallery-eyebrow {
-    display: block;
-    color: #a47b48;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.gallery-heading h2 {
-    color: #2d4333;
-    font-family: "Times New Roman", serif;
-    font-size: clamp(32px, 4vw, 46px);
-    font-weight: normal;
-    margin: 0 0 16px;
-}
-
-.gallery-heading p {
-    color: #6c665b;
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 0 auto;
-}
-
-.gallery-divider {
-    width: 58px;
-    height: 2px;
-    background: #b68a52;
-    margin: 24px auto 0;
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr 1fr;
-    grid-template-rows: 250px 250px;
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 16px;
     max-width: 1250px;
     margin: 0 auto;
 }
 
+/* Individual image styling */
 .gallery-item {
     position: relative;
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: 4px;
     background: #e8e0d0;
-    isolation: isolate;
 }
 
-.gallery-featured {
+/* Main factory gate — featured image */
+.gallery-item:first-child {
+    grid-column: span 2;
     grid-row: span 2;
 }
 
@@ -975,78 +941,59 @@ nav .logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s ease;
-}
-
-.gallery-item::after {
-    content: "";
-    position: absolute;
-    inset: 35% 0 0;
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(25, 38, 28, 0.78)
-    );
-    pointer-events: none;
-}
-
-.gallery-caption {
-    position: absolute;
-    z-index: 1;
-    left: 22px;
-    right: 18px;
-    bottom: 20px;
-    color: #fffaf0;
-}
-
-.gallery-caption span {
-    display: block;
-    color: #dfbd8a;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-}
-
-.gallery-caption h3 {
-    font-family: "Times New Roman", serif;
-    font-size: 22px;
-    font-weight: normal;
-    margin: 0;
+    transition: transform 0.65s ease;
 }
 
 .gallery-item:hover img {
     transform: scale(1.045);
 }
 
+/* Varied image sizes */
+.gallery-item:nth-child(5),
+.gallery-item:nth-child(11) {
+    grid-row: span 2;
+}
+
+.gallery-item:nth-child(8) {
+    grid-column: span 2;
+}
+
+/* Tablet and mobile */
 @media (max-width: 760px) {
     .gallery-section {
-        padding: 65px 6%;
+        padding: 55px 5%;
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 260px 190px 190px;
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 175px;
+        gap: 11px;
     }
 
-    .gallery-featured {
+    .gallery-item:first-child {
         grid-column: span 2;
-        grid-row: auto;
+        grid-row: span 2;
     }
 
-    .gallery-caption {
-        left: 14px;
-        bottom: 14px;
+    .gallery-item:nth-child(5),
+    .gallery-item:nth-child(11) {
+        grid-row: span 1;
     }
 
-    .gallery-caption h3 {
-        font-size: 19px;
+    .gallery-item:nth-child(8) {
+        grid-column: span 1;
     }
 }
 
-
+@media (max-width: 420px) {
+    .gallery-grid {
+        grid-auto-rows: 145px;
+        gap: 9px;
+    }
+}
 </style>
 </head>
+    
 
 <body>
 
@@ -1308,38 +1255,48 @@ url('6e42d280-0ac1-4972-9d97-3b6f54556bef.png') center center / cover no-repeat;
 
             </div>
         </section>
-```html
+
 
       
+
 <!-- GALLERY SECTION -->
 <section id="gallery" class="gallery-section">
 
-    <div class="gallery-heading">
-        <span class="gallery-eyebrow">A Visual Journey</span>
-        <h2>Our Gallery</h2>
-        <div class="gallery-divider"></div>
-    </div>
-
     <div class="gallery-grid">
 
-        <div class="gallery-item">
-            <img src="IMAGE-FILENAME-1.jpg" alt="Summer Leaf Tobacco gallery image" loading="lazy">
-        </div>
+        <div class="gallery-item"><img src="main.png" alt="Summer Leaf Tobacco factory entrance" loading="lazy"></div>
 
-        <div class="gallery-item">
-            <img src="IMAGE-FILENAME-2.jpg" alt="Summer Leaf Tobacco gallery image" loading="lazy">
-        </div>
+        <div class="gallery-item"><img src="factory.jpg" alt="Factory interior" loading="lazy"></div>
 
-        <div class="gallery-item">
-            <img src="IMAGE-FILENAME-3.jpg" alt="Summer Leaf Tobacco gallery image" loading="lazy">
-        </div>
+        <div class="gallery-item"><img src="factory2.jpg" alt="Factory facilities" loading="lazy"></div>
 
-        <div class="gallery-item">
-            <img src="IMAGE-FILENAME-4.jpg" alt="Summer Leaf Tobacco gallery image" loading="lazy">
-        </div>
+        <div class="gallery-item"><img src="machine.jpg" alt="Processing machinery" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="machine2.jpg" alt="Processing machinery" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="machine4.jpg" alt="Processing machinery" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco3.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco5.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco7.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco8.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco9.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco10.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco11.jpg" alt="Tobacco leaves" loading="lazy"></div>
+
+        <div class="gallery-item"><img src="tobacco12.jpg" alt="Tobacco leaves" loading="lazy"></div>
 
     </div>
 </section>
+
 
 
 
