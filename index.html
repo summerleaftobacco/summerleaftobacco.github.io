@@ -947,6 +947,24 @@ nav .logo img {
     border-color: #b68a52;
     box-shadow: 0 10px 25px rgba(32, 47, 37, 0.18);
 }
+    .gallery-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(32, 47, 37, 0.13),
+        transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+}
 .gallery-item img {
     display: block;
     width: 100%;
