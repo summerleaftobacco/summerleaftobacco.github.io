@@ -925,26 +925,28 @@ nav .logo img {
 }
 
 
+
 .gallery-item {
     width: 100%;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 3px;
     background: transparent;
-    aspect-ratio: auto;
-    display: block;
 }
 
 .gallery-item img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: unset;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     transition: transform 0.5s ease;
 }
 
 .gallery-item:hover img {
-    transform: scale(1.015);
+    transform: scale(1.02);
 }
+
 
 
 /* Tablet */
