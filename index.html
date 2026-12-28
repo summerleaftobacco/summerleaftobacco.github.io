@@ -1267,35 +1267,19 @@ nav .logo img {
     }
 }
 
-
 .whatsapp-contact {
     text-align: center;
-    margin: 32px auto 0;
+    margin: 28px auto 0;
 }
 
-.whatsapp-contact p {
-    color: #625d51;
-    font-size: 14px;
-    margin-bottom: 14px;
+.whatsapp-contact img {
+    width: 42px;
+    height: 42px;
+    transition: transform .3s ease;
 }
 
-.whatsapp-contact a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 25px;
-    background: #D33239;
-    color: #FFF8EF;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 14px;
-    letter-spacing: .3px;
-    transition: background .3s ease, transform .3s ease;
-}
-
-.whatsapp-contact a:hover {
-    background: #a9232a;
-    transform: translateY(-2px);
+.whatsapp-contact img:hover {
+    transform: scale(1.12);
 }
 
 </style>
@@ -1699,12 +1683,12 @@ url('contactus.jpg') center center / cover no-repeat;
         </form>
         
 <div class="whatsapp-contact">
-    <p>Prefer to contact us directly?</p>
-
     <a href="https://wa.me/923085672109"
        target="_blank"
-       rel="noopener noreferrer">
-        <span>☏</span> Chat with us on WhatsApp
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+             alt="WhatsApp">
     </a>
 </div>
 
