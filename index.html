@@ -651,20 +651,111 @@ button:focus-visible {
     }
 }
     
-/* SUMMER LEAF — FORCE ALL PRODUCT CARDS TO GREEN */
 
-#products > div > div {
-    background: #354f3b !important;
-    color: #f7f3e9 !important;
-    border: 1px solid rgba(182, 138, 82, 0.45) !important;
-    border-top: 4px solid #b68a52 !important;
+/* SUMMER LEAF — VINTAGE PRODUCT CARDS */
+
+.product-grid > div {
+    grid-column: span 2;
     border-radius: 8px;
-    box-shadow: 0 8px 25px rgba(32, 47, 37, 0.12);
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 22px rgba(32, 35, 29, 0.13);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.product-grid > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(32, 35, 29, 0.2);
+}
+
+/* 1. Vintage red */
+.product-grid > div:nth-child(1) {
+    background: #AD4145 !important;
+    color: #fff8ef !important;
+}
+
+/* 2. Dark vintage blue */
+.product-grid > div:nth-child(2) {
+    background: #344B60 !important;
+    color: #f8f3e9 !important;
+}
+
+/* 3. Dark vintage green */
+.product-grid > div:nth-child(3) {
+    background: #354B3B !important;
+    color: #f8f3e9 !important;
+}
+
+/* 4. Dark vintage brown */
+.product-grid > div:nth-child(4) {
+    background: #594333 !important;
+    color: #f8f3e9 !important;
+}
+
+/* 5. Chocolate caramel */
+.product-grid > div:nth-child(5) {
+    background: #B9986D !important;
+    color: #382b20 !important;
+}
+
+/* Text colours on the first four cards */
+.product-grid > div:nth-child(-n+4) h3 {
+    color: #f8f3e9 !important;
+}
+
+.product-grid > div:nth-child(-n+4) p {
+    color: #f1e8d8 !important;
+}
+
+.product-grid > div:nth-child(-n+4) strong {
+    color: #fff0cf !important;
+}
+
+/* Text colours on the fifth card */
+.product-grid > div:nth-child(5) h3,
+.product-grid > div:nth-child(5) strong {
+    color: #382b20 !important;
+}
+
+.product-grid > div:nth-child(5) p {
+    color: #493727 !important;
+}
+
+/* Gold top borders */
+.product-grid > div:nth-child(-n+4) {
+    border-top: 4px solid #d0a568 !important;
+}
+
+.product-grid > div:nth-child(5) {
+    border-top: 4px solid #785638 !important;
+}
+
+/* Centre the last two cards */
+.product-grid > div:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.product-grid > div:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+/* Tablet and mobile layout */
+@media (max-width: 700px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .product-grid > div,
+    .product-grid > div:nth-child(4),
+    .product-grid > div:nth-child(5) {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
 /* Product headings */
 #products > div > div h3,
 #products > div > div h4 {
@@ -1191,7 +1282,7 @@ url('6e42d280-0ac1-4972-9d97-3b6f54556bef.png') center center / cover no-repeat;
                 </p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1150px; margin: auto;">
+            <div class="product-grid" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 25px; max-width: 1150px; margin: auto;">
 
                 <!-- FLUE CURED VIRGINIA TOBACCO -->
                 <div style="background: #fffdf7; padding: 32px; border-top: 4px solid #a66b2d; box-shadow: 0 8px 25px rgba(48,71,53,0.06);">
