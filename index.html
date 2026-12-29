@@ -803,23 +803,19 @@ nav .logo img {
     max-width: none !important;
     height: auto !important;
     object-fit: contain !important;
-}
-    #vision h2 {
+#vision h2 {
+    display: inline-block;
     position: relative;
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
 }
 
 #vision h2::after {
     content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 65%;
-    height: 2px;
+    display: block;
+    width: 100%;
+    height: 1px;
     background: #B68A52;
+    margin-top: 5px;
 }
 /* FORCE THE MOBILE MENU BUTTON TO SHOW */
 nav .menu-toggle {
