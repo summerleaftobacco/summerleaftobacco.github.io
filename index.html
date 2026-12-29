@@ -1295,6 +1295,30 @@ nav .logo img {
     text-decoration-thickness: 1px;
     text-underline-offset: 8px;
 }
+    .whatsapp-float {
+    position: fixed;
+    right: 25px;
+    bottom: 22px;
+    z-index: 9999;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float img {
+    width: 34px;
+    height: 34px;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12);
+}
 </style>
 </head>
     
@@ -1815,6 +1839,15 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 </script>
+    <a href="https://wa.me/923085672109"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+</a>
 </body>
 </html>
 
